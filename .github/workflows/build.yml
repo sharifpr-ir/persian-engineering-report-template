@@ -1,0 +1,28 @@
+name: Build PDF
+on:
+  push:
+    paths: ['**.tex', '**.bib', 'fonts/**', '.github/workflows/build.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main.tex
+          latexmk_use_xelatex: true
+      - name: Make the preview image
+        run: |
+          sudo apt-get update && sudo apt-get install -y poppler-utils imagemagick
+          for p in 1 8 9 10; do pdftoppm -r 70 -f $p -l $p -singlefile -png main.pdf page$p; done
+          montage page1.png page8.png page9.png page10.png -tile 4x1 -geometry +10+10 -background '#c8c8c8' preview.png
+      - name: Commit the PDF and preview
+        run: |
+          git config user.name "sharifpr-ir"
+          git config user.email "sharifpr-ir@users.noreply.github.com"
+          git add -f main.pdf preview.png
+          git diff --cached --quiet || git commit -m "Build PDF"
+          git push
