@@ -12,6 +12,8 @@
 \titlespacing*{\section}{0pt}{2.2ex}{1ex}
 \pgfplotsset{compat=1.17}
 \usepackage[hidelinks]{hyperref}
+% Needed when the bidi package is newer than the LaTeX kernel
+\providecommand{\UseMathForPositioningText}{}
 % xepersian must be the last package
 \usepackage{xepersian}
 \settextfont[Path=fonts/,Extension=.ttf,UprightFont=*-Regular,BoldFont=*-Bold,Scale=1.0]{Vazirmatn}
