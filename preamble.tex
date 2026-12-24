@@ -1,0 +1,25 @@
+\usepackage[top=30mm,bottom=28mm,left=25mm,right=30mm]{geometry}
+\usepackage{amsmath}
+\usepackage{siunitx}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{pgfplots}
+\usepackage{titlesec}
+\titlespacing*{\section}{0pt}{2.2ex}{1ex}
+\pgfplotsset{compat=1.17}
+\usepackage[hidelinks]{hyperref}
+% xepersian must be the last package
+\usepackage{xepersian}
+\settextfont[Path=fonts/,Extension=.ttf,UprightFont=*-Regular,BoldFont=*-Bold,Scale=1.0]{Vazirmatn}
+\setdigitfont[Path=fonts/,Extension=.ttf,UprightFont=*-Regular,BoldFont=*-Bold,Scale=1.0]{Vazirmatn}
+\linespread{1.4}
+\setlength{\parskip}{4pt}
+\captionsetup{font=small,labelfont=bf}
+\definecolor{notebg}{gray}{0.94}
+% Guidance text: delete every \guide{...} before you hand the report in.
+\newcommand{\guide}[1]{\par\noindent\colorbox{notebg}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small\textbf{راهنما:} #1}}\par}
+\lstset{basicstyle=\ttfamily\small,frame=single,breaklines=true,columns=fullflexible}

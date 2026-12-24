@@ -1,0 +1,28 @@
+% !TEX program = xelatex
+% Persian engineering project report template
+% Build:  latexmk -xelatex main.tex
+% Overleaf: Menu > Compiler > XeLaTeX
+\documentclass[12pt,a4paper]{report}
+\input{settings}
+\input{preamble}
+
+\begin{document}
+\include{chapters/00-cover}
+\pagenumbering{harfi}
+\include{chapters/00-abstract}
+\tableofcontents
+\listoffigures
+\listoftables
+\include{chapters/00-symbols}
+\cleardoublepage
+\pagenumbering{arabic}
+\include{chapters/01-introduction}
+\include{chapters/02-method}
+\include{chapters/03-validation}
+\include{chapters/04-results}
+\include{chapters/05-conclusion}
+\bibliographystyle{unsrt-fa}
+\bibliography{references}
+\appendix
+\include{chapters/A-checklist}
+\end{document}

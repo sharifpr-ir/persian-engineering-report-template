@@ -1,0 +1,36 @@
+\chapter{اعتبارسنجی}
+\section{استقلال از شبکه}
+\guide{دست کم سه شبکه را مقایسه کنید. درصد تغییر نتیجه اصلی بین دو شبکه آخر را هم بنویسید.}
+جدول \ref{tab:grid} نشان می‌دهد که با نصف شدن فاصله نقطه‌ها، خطا نزدیک به یک‌چهارم می‌شود.
+\begin{table}[htbp]
+\centering
+\caption{اثر تعداد نقطه‌های شبکه بر خطا}
+\label{tab:grid}
+\begin{tabular}{ccc}
+\toprule
+تعداد نقطه & بیشترین خطا (\lr{\unit{\celsius}}) & مرتبه دقت \\
+\midrule
+۱۱ & $2.69\times10^{-3}$ & \\
+۲۱ & $6.73\times10^{-4}$ & $2.00$ \\
+۴۱ & $1.68\times10^{-4}$ & $2.00$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+\section{مقایسه با مرجع}
+\guide{مرجع می‌تواند حل تحلیلی، داده آزمایش یا یک مقاله باشد. اختلاف را با عدد گزارش کنید، نه با عبارت «تطابق خوب».}
+\begin{figure}[htbp]
+\centering
+\begin{latin}
+\begin{tikzpicture}
+\begin{loglogaxis}[width=0.72\linewidth,height=62mm,xlabel={Grid points},ylabel={Maximum error ($^\circ$C)},
+ymin=1e-4,ymax=1e-2,xtick={11,21,41},xticklabels={11,21,41},grid=major,legend pos=north east,legend style={font=\small}]
+\addplot[mark=*,thick] coordinates {(11,2.69e-3)(21,6.73e-4)(41,1.68e-4)};
+\addlegendentry{Numerical solution}
+\addplot[dashed,domain=11:41] {2.69e-3*(10/(x-1))^2};
+\addlegendentry{Second order}
+\end{loglogaxis}
+\end{tikzpicture}
+\end{latin}
+\caption{کاهش خطا با ریزتر شدن شبکه}
+\label{fig:grid}
+\end{figure}

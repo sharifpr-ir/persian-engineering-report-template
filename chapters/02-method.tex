@@ -1,0 +1,19 @@
+\chapter{روش}
+\section{معادله حاکم و شرایط مرزی}
+رسانش گذرای یک‌بعدی با خواص ثابت و بدون چشمه گرما چنین است \cite{incropera2007}:
+\begin{equation}
+\frac{\partial T}{\partial t}=\alpha\,\frac{\partial^2 T}{\partial x^2},\qquad 0<x<L
+\label{eq:heat}
+\end{equation}
+\guide{شرط اولیه و همه شرایط مرزی را با عدد و واحد بنویسید. خواننده باید بتواند بدون پرسیدن از شما مسئله را دوباره بسازد.}
+\section{گسسته‌سازی}
+برای حل رابطه \ref{eq:heat} از روش کرانک-نیکلسون استفاده شده است \cite{crank1947}.
+\section{نرم‌افزار و تنظیم‌ها}
+\guide{نام و نسخه نرم‌افزار، نوع شبکه، گام زمانی و معیار همگرایی را در یک جدول بیاورید.}
+\section{اجرای کد}
+\guide{کد کامل را در پیوست یا یک فایل جدا بگذارید؛ در متن فقط چند خط مهم کافی است.}
+\begin{latin}
+\begin{lstlisting}[language=Matlab]
+[x, T] = solveHeat1d(n, L, alpha, endTime, dt);
+\end{lstlisting}
+\end{latin}
