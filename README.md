@@ -10,13 +10,13 @@
 
 ## شروع در Overleaf
 
-۱. همه فایل‌ها را با دکمه Code و سپس Download ZIP بگیرید.
+۱. وارد حساب Overleaf شوید و این پیوند را بزنید. یک نسخه از قالب با کامپایلر درست در حساب شما ساخته می‌شود:
 
-۲. در Overleaf گزینه New Project و سپس Upload Project را بزنید.
+**[باز کردن قالب در Overleaf](https://www.overleaf.com/docs?snip_uri=https://github.com/sharifpr-ir/persian-engineering-report-template/archive/refs/heads/main.zip&engine=xelatex&main_document=main.tex&snip_name=persian-engineering-report-template)**
 
-۳. در منوی پروژه، Compiler را روی XeLaTeX بگذارید.
+۲. نام و عنوان را فقط در `settings.tex` عوض کنید.
 
-۴. نام و عنوان را فقط در `settings.tex` عوض کنید.
+اگر پیوند باز نشد، فایل‌ها را با دکمه Code و سپس Download ZIP بگیرید، در Overleaf گزینه New Project و سپس Upload Project را بزنید و Compiler را روی XeLaTeX بگذارید.
 
 ## شروع روی رایانه خودتان
 
@@ -53,5 +53,7 @@ latexmk -xelatex main.tex
 </div>
 
 ## English
+
+**[Open in Overleaf](https://www.overleaf.com/docs?snip_uri=https://github.com/sharifpr-ir/persian-engineering-report-template/archive/refs/heads/main.zip&engine=xelatex&main_document=main.tex&snip_name=persian-engineering-report-template)**
 
 A Persian (right-to-left) LaTeX template for undergraduate engineering and simulation reports. It includes a cover page, symbol list, grid-independence table, log-log error plot drawn with pgfplots, Persian bibliography style, and a pre-submission checklist. Every section has a grey guidance box that says what belongs there. Compile with XeLaTeX. Works as an Overleaf upload. Not an official template of any university. Code: MIT. Vazirmatn font: SIL OFL.
